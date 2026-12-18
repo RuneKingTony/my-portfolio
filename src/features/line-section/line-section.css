@@ -269,6 +269,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
   gap: 20px;
+  /* The plate above is sticky: sit over it, opaque, so it slides away behind the shots. */
+  position: relative;
+  z-index: 3;
+  background: var(--ground);
 }
 
 .shots-one {
