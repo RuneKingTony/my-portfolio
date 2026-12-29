@@ -80,6 +80,25 @@
   font-size: 0.8125rem;
 }
 
+.post-body :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+.post-body figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.post-body figcaption {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
 .ai-wrong {
   padding: 20px 24px;
   background: var(--ground-2);

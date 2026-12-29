@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { posts } from '@/content/posts';
+import { getPosts } from '@/features/blog/load-posts';
 import { PostBody } from '@/features/blog/post-body';
 import { lineStyle, PostMeta } from '@/features/blog/post-list';
 import { SiteFooter } from '@/sections/site-footer';
@@ -12,10 +12,14 @@ interface Props {
 
 export const dynamicParams = false;
 
-export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => {
+  const posts = await getPosts();
+  return posts.map(({ slug }) => ({ slug }));
+};
 
 const findPost = async (params: Props['params']) => {
   const { slug } = await params;
+  const posts = await getPosts();
   return posts.find((post) => post.slug === slug) ?? notFound();
 };
 

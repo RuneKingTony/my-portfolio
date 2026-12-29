@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { posts } from '@/content/posts';
 import type { Post } from '@/content/types';
 import { hoursLabel, newestFirst } from './posts';
-import { maxTitleLength } from './preview-title';
 
 const post = (slug: string, date: string): Post => ({
   slug,
@@ -37,22 +35,5 @@ describe('posts', () => {
       '1 hour',
       '2.5 hours',
     ]);
-  });
-
-  it('gives every post its own kebab-case address and a real date', () => {
-    const slugs = posts.map((p) => p.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-    for (const p of posts) {
-      expect(p.slug).toMatch(/^[a-z\d]+(?:-[a-z\d]+)*$/);
-      expect(new Date(p.date).toISOString().slice(0, 10)).toBe(p.date);
-    }
-  });
-
-  it('keeps every title short enough for its preview image', () => {
-    for (const p of posts) {
-      expect(p.title.length, `title of post "${p.slug}"`).toBeLessThanOrEqual(
-        maxTitleLength
-      );
-    }
   });
 });

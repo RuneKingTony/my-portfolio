@@ -1,18 +1,22 @@
 import { lineById } from '@/content/network';
-import { posts } from '@/content/posts';
+import { getPosts } from '@/features/blog/load-posts';
 import { previewImage } from '@/features/blog/preview-image';
 import { longDate } from '@/lib/dates';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => {
+  const posts = await getPosts();
+  return posts.map(({ slug }) => ({ slug }));
+};
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
+  const posts = await getPosts();
   const post = posts.find((p) => p.slug === slug);
   if (!post) return new Response(null, { status: 404 });
   const line = lineById(post.line);

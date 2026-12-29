@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { posts } from '@/content/posts';
+import { getPosts } from '@/features/blog/load-posts';
 import { PostList } from '@/features/blog/post-list';
 import { newestFirst } from '@/features/blog/posts';
 import { previewSize } from '@/features/blog/preview-image';
@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export default function Blog() {
+export default async function Blog() {
+  const posts = await getPosts();
   return (
     <>
       <SiteHeader skip={{ href: '#main', label: 'Skip to the posts' }} />

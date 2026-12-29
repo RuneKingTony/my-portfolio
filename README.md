@@ -5,8 +5,8 @@ to interface, each station a real component, each interchange a technology the l
 Text types itself like a terminal, a split-flap departure board flips into place, and a
 dashed red extension marches to the next stop. Everything settles to a still map under `prefers-reduced-motion`.
 
-Next.js (App Router) + strict TypeScript, exported as static files. No CMS, no runtime
-secrets.
+Next.js (App Router) + strict TypeScript, exported as static files. Blog posts are
+written in Sanity and read when the site is built. No runtime secrets.
 
 ## Run it
 
@@ -44,14 +44,32 @@ exists there at build time (e.g. `public/work/eduvault-dashboard.webp`).
 
 ## Write a Logbook post
 
-1. Add `src/content/posts/<slug>.ts`, exporting a `Post` (the shape is in
-   `src/content/types.ts`): title, date, project line, hours, AI tools, summary, body
-   and, if wanted, `aiGotWrong`. The `slug` matches the file name.
-2. Add it to the list in [`src/content/posts.ts`](src/content/posts.ts).
-3. Delete `sample-post.ts` once there is a real post. The build needs at least one.
+Posts are written in the Sanity Studio in [`studio/`](studio/), a package of its own:
 
-Titles are limited to 140 characters, so they fit the preview image; `npm test` fails
-otherwise.
+```bash
+cd studio
+npm ci
+npx sanity login
+npm run dev      # http://localhost:3333
+npm run deploy   # publish the Studio itself to Sanity's hosting
+```
+
+The site reads published posts when it is built, so publishing does not change the live
+site until it is rebuilt. Drafts are never read. The dataset is public: no token is
+needed, and anything published can be read by anyone.
+
+The build stops if there are no published posts, if two share a slug, or if one is
+invalid, naming the post and the field. Titles are limited to 140 characters, so they
+fit the preview image. Don't change a slug after publishing: links to it would break.
+
+To work without Sanity, use the made-up post in
+[`src/content/posts.fixture.ts`](src/content/posts.fixture.ts), which has every kind of
+block. Vercel builds refuse it.
+
+```bash
+LOGBOOK_SOURCE=fixture npm run dev
+LOGBOOK_SOURCE=fixture npm run validate   # as CI does; the e2e test expects it
+```
 
 The build makes the page, the RSS entry (`/rss.xml`) and the preview image. The feed
 and images use the address in `src/content/site.ts`; change it if the site moves. The
@@ -74,8 +92,9 @@ preview font is Big Shoulders (SIL Open Font License, `assets/OFL.txt`).
   - `contact/` — the contact form and the mailto it builds
   - `typewriter/` — text that types itself in
   - `theme/` — the day/night switch
-  - `blog/` — the Logbook list, post text and feed
-- `src/content/` — everything the page says
+  - `blog/` — fetching and checking posts, the Logbook list, post text and feed
+- `src/content/` — everything the page says, apart from the posts
+- `studio/` — the Sanity Studio where posts are written
 - `src/lib/` — dates, live-link checks and the in-view hook
 
 Files and folders are kebab-case, with named exports only (Next.js's own `layout.tsx`

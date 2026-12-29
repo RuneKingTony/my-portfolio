@@ -68,6 +68,8 @@ export default [
       'playwright-report/**',
       'test-results/**',
       'next-env.d.ts',
+      // A package of its own, typechecked by its own CI job.
+      'studio/**',
     ],
   },
   ...onlyFor(tsFiles, [

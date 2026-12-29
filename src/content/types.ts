@@ -72,14 +72,54 @@ export interface NextStop {
   route: MapPoint[];
 }
 
-/** One piece of a post's text. */
-export type PostBlock =
-  | { type: 'paragraph' | 'heading' | 'code'; text: string }
-  | { type: 'list'; items: string[] };
+interface TextSpan {
+  _type: 'span';
+  _key: string;
+  text: string;
+  /** 'strong', 'em', 'code', or the key of a link in markDefs. */
+  marks: string[];
+}
 
-/** A Logbook entry, one file per post in posts/. */
+interface LinkMark {
+  _type: 'link';
+  _key: string;
+  href: string;
+}
+
+/** A paragraph, subheading or list entry. */
+interface TextBlock {
+  _type: 'block';
+  _key: string;
+  style: 'normal' | 'h2';
+  listItem?: 'bullet' | 'number';
+  level?: number;
+  children: TextSpan[];
+  markDefs: LinkMark[];
+}
+
+export interface ImageBlock {
+  _type: 'image';
+  _key: string;
+  /** The original on Sanity's image CDN, with its size in pixels. */
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+}
+
+export interface CodeBlock {
+  _type: 'codeBlock';
+  _key: string;
+  code: string;
+}
+
+/** One piece of a post's Portable Text. */
+export type PostBlock = TextBlock | ImageBlock | CodeBlock;
+
+/** A Logbook entry, written in the Studio. */
 export interface Post {
-  /** The address under /blog/; the same as the file name. */
+  /** The address under /blog/. */
   slug: string;
   title: string;
   /** Publication date, YYYY-MM-DD. */
