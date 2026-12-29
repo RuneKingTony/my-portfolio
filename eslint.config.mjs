@@ -265,6 +265,8 @@ export default [
       'check-file/folder-naming-convention': [
         'error',
         { 'src/**/': 'KEBAB_CASE', 'e2e/**/': 'KEBAB_CASE' },
+        // Route folders whose names are the address Next.js serves.
+        { ignoreWords: ['[slug]', 'og.png', 'rss.xml'] },
       ],
     },
   },

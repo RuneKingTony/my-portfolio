@@ -71,3 +71,26 @@ export interface NextStop {
   from: LineId;
   route: MapPoint[];
 }
+
+/** One piece of a post's text. */
+export type PostBlock =
+  | { type: 'paragraph' | 'heading' | 'code'; text: string }
+  | { type: 'list'; items: string[] };
+
+/** A Logbook entry, one file per post in posts/. */
+export interface Post {
+  /** The address under /blog/; the same as the file name. */
+  slug: string;
+  title: string;
+  /** Publication date, YYYY-MM-DD. */
+  date: string;
+  /** The project the work belongs to; its line colours the post. */
+  line: LineId;
+  hours: number;
+  aiTools: string[];
+  /** One or two sentences for the lists, the feed and link previews. */
+  summary: string;
+  body: PostBlock[];
+  /** Shown in the "What the AI got wrong" box; leave out to hide the box. */
+  aiGotWrong?: string[];
+}

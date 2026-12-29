@@ -42,10 +42,25 @@ the main row takes its own `y`.
 Screenshots live in `public/work/`. A shot listed in a line file ships only if its file
 exists there at build time (e.g. `public/work/eduvault-dashboard.webp`).
 
+## Write a Logbook post
+
+1. Add `src/content/posts/<slug>.ts`, exporting a `Post` (the shape is in
+   `src/content/types.ts`): title, date, project line, hours, AI tools, summary, body
+   and, if wanted, `aiGotWrong`. The `slug` matches the file name.
+2. Add it to the list in [`src/content/posts.ts`](src/content/posts.ts).
+3. Delete `sample-post.ts` once there is a real post. The build needs at least one.
+
+Titles are limited to 140 characters, so they fit the preview image; `npm test` fails
+otherwise.
+
+The build makes the page, the RSS entry (`/rss.xml`) and the preview image. The feed
+and images use the address in `src/content/site.ts`; change it if the site moves. The
+preview font is Big Shoulders (SIL Open Font License, `assets/OFL.txt`).
+
 ## Layout
 
 - `src/app/` — the root layout, `globals.css` (tokens, themes and base styles only) and
-  `page.tsx`, which only puts the sections in order
+  `page.tsx`, which only puts the sections in order; also `blog/` and `rss.xml/`
 - `src/sections/` — one file per page section (header, hero, about, experience,
   projects, GitHub, contact, footer), each with its own `.css`
 - `src/features/` — the pieces the sections are built from, each a folder with its
@@ -59,6 +74,7 @@ exists there at build time (e.g. `public/work/eduvault-dashboard.webp`).
   - `contact/` — the contact form and the mailto it builds
   - `typewriter/` — text that types itself in
   - `theme/` — the day/night switch
+  - `blog/` — the Logbook list, post text and feed
 - `src/content/` — everything the page says
 - `src/lib/` — dates, live-link checks and the in-view hook
 
