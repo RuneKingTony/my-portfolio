@@ -59,8 +59,15 @@ site until it is rebuilt. Drafts are never read. The dataset is public: no token
 needed, and anything published can be read by anyone.
 
 The build stops if there are no published posts, if two share a slug, or if one is
-invalid, naming the post and the field. Titles are limited to 140 characters, so they
-fit the preview image. Don't change a slug after publishing: links to it would break.
+invalid, naming the post and the field. It also stops if Sanity cannot be reached: it
+tries three times, then fails rather than ship a site without its posts. Titles are
+limited to 140 characters, so they fit the preview image, and slugs to 96. Don't change a slug after publishing: links to it would break.
+
+**Remove location data from photos before you upload them.** The Studio cannot do it: an
+uploaded original is kept as it is, EXIF and GPS included, and anyone with its address
+can download it, even before the post is published. The Studio only keeps the filename
+and the EXIF and location fields out of Sanity's record of the image. Removing an image
+from a post does not delete the upload; delete the asset itself.
 
 To work without Sanity, use the made-up post in
 [`src/content/posts.fixture.ts`](src/content/posts.fixture.ts), which has every kind of

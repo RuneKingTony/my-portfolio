@@ -8,7 +8,7 @@ How code is written in this repo, and which gate rejects it when it isn't. The r
 
 ## Layout
 
-`src/app/` holds Next.js's own files: `layout.tsx`, `globals.css`, `page.tsx`, which only puts the sections in order, and the `blog/` and `rss.xml/` routes. `src/sections/` has one file per page section. `src/features/<feature>/` holds the pieces the sections are built from, each with its components, its pure logic and its `.css`. `src/content/` is everything the page says (one file per line in `lines/`, shapes in `types.ts`, and `network.ts` to put them together). `src/lib/` is code more than one feature uses.
+`src/app/` holds Next.js's own files: `layout.tsx`, `globals.css`, `page.tsx`, which only puts the sections in order, and the `blog/` and `rss.xml/` routes. `src/sections/` has one file per page section. `src/features/<feature>/` holds the pieces the sections are built from, each with its components, its pure logic and its `.css`. `src/content/` is everything the page says apart from the posts, which live in Sanity (one file per line in `lines/`, shapes in `types.ts`, and `network.ts` to put them together). `src/lib/` is code more than one feature uses.
 
 | Convention                                                                                                                                                                 | Enforced by                                                                                             |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

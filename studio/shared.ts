@@ -21,6 +21,22 @@ export const lineOptions = [
 
 export const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;
 
+/** Same as maxSlugLength in src/features/blog/post-schema.ts. */
+export const maxSlugLength = 96;
+
+/** http and https need their "//": "https:example.com" is not a link. */
+export const linkPattern = /^(?:https?:\/\/(?![/\\])|mailto:)/i;
+
+/** Characters XML cannot hold. The build strips them from text. */
+export const xmlIllegal =
+  /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+
+/** A Studio check: text the build would see as empty is refused. */
+export const notBlank = (value: string | undefined): true | string =>
+  value === undefined || value.replaceAll(xmlIllegal, '').trim() !== ''
+    ? true
+    : 'This cannot be blank.';
+
 export const slugify = (title: string): string =>
   title
     .normalize('NFKD')
@@ -29,5 +45,5 @@ export const slugify = (title: string): string =>
     .split(/[^a-z\d]+/)
     .filter(Boolean)
     .join('-')
-    .slice(0, 96)
+    .slice(0, maxSlugLength)
     .replace(/-$/, '');

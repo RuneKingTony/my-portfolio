@@ -6,12 +6,21 @@ import { maxTitleLength } from './preview-title';
 
 export const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;
 
-const text = z.string().trim().min(1);
+export const maxSlugLength = 96;
+
+export const linkPattern = /^(?:https?:\/\/(?![/\\])|mailto:)/i;
+
+/** Characters XML cannot hold: one of them would break the whole RSS feed. */
+export const xmlIllegal =
+  /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+
+const clean = (value: string) => value.replaceAll(xmlIllegal, '');
+const text = z.string().overwrite(clean).trim().min(1);
 // The Studio saves a row left blank as "" or null: drop it.
 const row = z
   .string()
   .nullable()
-  .transform((entry) => entry?.trim() ?? '');
+  .transform((entry) => clean(entry ?? '').trim());
 const strings = z
   .array(row)
   .nullish()
@@ -27,7 +36,9 @@ const span = z.object({
 const link = z.object({
   _type: z.literal('link'),
   _key: z.string(),
-  href: z.url({ protocol: /^(?:https?|mailto)$/ }),
+  href: z
+    .url({ protocol: /^(?:https?|mailto)$/ })
+    .regex(linkPattern, 'http and https links need "://"'),
 });
 
 const textBlock = z.object({
@@ -53,11 +64,12 @@ const image = z.object({
 const codeBlock = z.object({
   _type: z.literal('codeBlock'),
   _key: z.string(),
-  code: z.string().min(1),
+  // Not trimmed: the indentation is part of the code.
+  code: z.string().refine((code) => code.trim() !== '', 'Code is blank'),
 });
 
 const post = z.object({
-  slug: z.string().regex(slugPattern),
+  slug: z.string().max(maxSlugLength).regex(slugPattern),
   title: text.max(maxTitleLength),
   date: z.iso.date(),
   line: z.enum([...lines.map((line) => line.id), blogProject.id]),

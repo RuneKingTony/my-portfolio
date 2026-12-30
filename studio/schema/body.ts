@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField } from 'sanity';
+import { linkPattern, notBlank } from '../shared';
 
 const link = {
   name: 'link',
@@ -10,7 +11,14 @@ const link = {
       type: 'url',
       title: 'Address',
       validation: (rule) =>
-        rule.required().uri({ scheme: ['http', 'https', 'mailto'] }),
+        rule
+          .required()
+          .uri({ scheme: ['http', 'https', 'mailto'] })
+          .custom((href) =>
+            href === undefined || linkPattern.test(href)
+              ? true
+              : 'Start web addresses with http:// or https://.'
+          ),
     }),
   ],
 };
@@ -37,14 +45,22 @@ const text = defineArrayMember({
 
 const image = defineArrayMember({
   type: 'image',
+  // Neither option cleans the file: the uploaded original is public as it is,
+  // with whatever EXIF and location it carries. The first keeps the file's name
+  // out of the public asset record; the second, EXIF and location.
+  options: {
+    storeOriginalFilename: false,
+    metadata: ['blurhash', 'lqip', 'palette'],
+  },
   validation: (rule) => rule.required().assetRequired(),
   fields: [
     defineField({
       name: 'alt',
       type: 'string',
       title: 'Alt text',
-      description: 'What the image shows, for people who cannot see it.',
-      validation: (rule) => rule.required(),
+      description:
+        'What the image shows, for people who cannot see it. Remove location data from a photo before you upload it: the original file is public as soon as it uploads.',
+      validation: (rule) => rule.required().custom(notBlank),
     }),
     defineField({ name: 'caption', type: 'string', title: 'Caption' }),
   ],
@@ -60,7 +76,7 @@ const codeBlock = defineArrayMember({
       type: 'text',
       title: 'Code',
       rows: 8,
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().custom(notBlank),
     }),
   ],
   preview: { select: { title: 'code' } },

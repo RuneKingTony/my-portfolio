@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { slugPattern } from '@/features/blog/post-schema';
+import * as schema from '@/features/blog/post-schema';
 import { maxTitleLength } from '@/features/blog/preview-title';
 import * as project from '../../studio/project';
 import * as studio from '../../studio/shared';
@@ -26,7 +26,22 @@ describe('studio/shared.ts', () => {
       projectId: sanity.projectId,
       dataset: sanity.dataset,
     });
-    expect(studio.slugPattern.source).toBe(slugPattern.source);
+    expect(studio.slugPattern.source).toBe(schema.slugPattern.source);
+  });
+
+  it('limits slugs and links as the build does', () => {
+    expect(studio.maxSlugLength).toBe(schema.maxSlugLength);
+    expect(String(studio.linkPattern)).toBe(String(schema.linkPattern));
+    expect(String(studio.xmlIllegal)).toBe(String(schema.xmlIllegal));
+    expect(studio.slugify('a'.repeat(200))).toHaveLength(schema.maxSlugLength);
+  });
+
+  it('refuses text the build would see as empty', () => {
+    for (const blank of ['', ' \n\t ', '\u000B', '\u0001 ']) {
+      expect(studio.notBlank(blank)).not.toBe(true);
+    }
+    expect(studio.notBlank(' a ')).toBe(true);
+    expect(studio.notBlank(undefined)).toBe(true);
   });
 
   it('makes kebab-case slugs from titles', () => {

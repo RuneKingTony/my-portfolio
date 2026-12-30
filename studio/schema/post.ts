@@ -1,5 +1,12 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { lineOptions, maxTitleLength, slugify, slugPattern } from '../shared';
+import {
+  lineOptions,
+  maxSlugLength,
+  maxTitleLength,
+  notBlank,
+  slugify,
+  slugPattern,
+} from '../shared';
 import { bodyBlocks } from './body';
 
 const strings = [defineArrayMember({ type: 'string' })];
@@ -12,7 +19,8 @@ export const post = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      validation: (rule) => rule.required().max(maxTitleLength),
+      validation: (rule) =>
+        rule.required().max(maxTitleLength).custom(notBlank),
     }),
     defineField({
       name: 'slug',
@@ -22,13 +30,15 @@ export const post = defineType({
       // Uniqueness among posts is the slug type's own check.
       options: { source: 'title', slugify },
       validation: (rule) =>
-        rule
-          .required()
-          .custom((slug) =>
-            slugPattern.test(slug?.current ?? '')
-              ? true
-              : 'Use lower-case letters and numbers, joined by single hyphens.'
-          ),
+        rule.required().custom((slug) => {
+          const current = slug?.current ?? '';
+          if (current.length > maxSlugLength) {
+            return `Use ${maxSlugLength} characters at most.`;
+          }
+          return slugPattern.test(current)
+            ? true
+            : 'Use lower-case letters and numbers, joined by single hyphens.';
+        }),
     }),
     defineField({
       name: 'date',
@@ -60,7 +70,7 @@ export const post = defineType({
       rows: 3,
       description:
         'One or two sentences for the lists, feed and link previews.',
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().custom(notBlank),
     }),
     defineField({
       name: 'body',
