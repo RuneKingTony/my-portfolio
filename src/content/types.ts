@@ -124,8 +124,8 @@ export interface Post {
   title: string;
   /** Publication date, YYYY-MM-DD. */
   date: string;
-  /** The project the work belongs to; its line colours the post. */
-  line: LineId;
+  /** The project the work belongs to, or 'site'; it colours the post. */
+  line: LineId | 'site';
   hours: number;
   aiTools: string[];
   /** One or two sentences for the lists, the feed and link previews. */

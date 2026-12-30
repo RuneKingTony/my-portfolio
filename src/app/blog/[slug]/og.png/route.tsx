@@ -1,5 +1,5 @@
-import { lineById } from '@/content/network';
 import { getPosts } from '@/features/blog/load-posts';
+import { postLine } from '@/features/blog/posts';
 import { previewImage } from '@/features/blog/preview-image';
 import { longDate } from '@/lib/dates';
 
@@ -19,7 +19,7 @@ export async function GET(
   const posts = await getPosts();
   const post = posts.find((p) => p.slug === slug);
   if (!post) return new Response(null, { status: 404 });
-  const line = lineById(post.line);
+  const line = postLine(post.line);
   return previewImage({
     kicker: `Logbook · ${line.name}`,
     title: post.title,

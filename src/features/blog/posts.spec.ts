@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Post } from '@/content/types';
-import { hoursLabel, newestFirst } from './posts';
+import { hoursLabel, newestFirst, postLine } from './posts';
 
 const post = (slug: string, date: string): Post => ({
   slug,
@@ -27,6 +27,13 @@ describe('posts', () => {
       'c',
       'b',
       'a',
+    ]);
+  });
+
+  it('labels a post with its project or the portfolio', () => {
+    expect([postLine('edu').name, postLine('site').name]).toStrictEqual([
+      'EduVault',
+      'Portfolio',
     ]);
   });
 
