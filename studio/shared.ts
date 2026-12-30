@@ -6,7 +6,7 @@ export const maxTitleLength = 140;
 
 /**
  * The lines in src/content/network.ts, in map order, then the blog-only choice
- * in src/content/portfolio.ts.
+ * in src/content/blog-project.ts.
  */
 export const lineOptions = [
   { title: 'GVR Labs', value: 'gvr' },
@@ -16,7 +16,7 @@ export const lineOptions = [
   { title: 'Pharma-AID', value: 'pha' },
   { title: 'E-commerce', value: 'ecm' },
   { title: 'Algo Script', value: 'mt5' },
-  { title: 'Portfolio', value: 'site' },
+  { title: 'Blog', value: 'site' },
 ];
 
 export const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;

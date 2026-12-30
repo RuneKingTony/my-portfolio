@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { lines } from '@/content/network';
-import { portfolio } from '@/content/portfolio';
+import { blogProject } from '@/content/blog-project';
 import type { Post } from '@/content/types';
 import { maxTitleLength } from './preview-title';
 
@@ -60,7 +60,7 @@ const post = z.object({
   slug: z.string().regex(slugPattern),
   title: text.max(maxTitleLength),
   date: z.iso.date(),
-  line: z.enum([...lines.map((line) => line.id), portfolio.id]),
+  line: z.enum([...lines.map((line) => line.id), blogProject.id]),
   hours: z.number().positive(),
   aiTools: strings,
   summary: text,

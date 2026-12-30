@@ -4,13 +4,16 @@ import { maxTitleLength } from '@/features/blog/preview-title';
 import * as project from '../../studio/project';
 import * as studio from '../../studio/shared';
 import { lines } from './network';
-import { portfolio } from './portfolio';
+import { blogProject } from './blog-project';
 import { sanity } from './sanity';
 
 describe('studio/shared.ts', () => {
-  it('offers every line, named as on the map, and the portfolio', () => {
+  it('offers every line, named as on the map, and the blog', () => {
     expect(studio.lineOptions).toStrictEqual(
-      [...lines, portfolio].map(({ id, name }) => ({ title: name, value: id }))
+      [...lines, blogProject].map(({ id, name }) => ({
+        title: name,
+        value: id,
+      }))
     );
   });
 

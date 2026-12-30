@@ -1,10 +1,10 @@
 import { lineById } from '@/content/network';
-import { portfolio } from '@/content/portfolio';
+import { blogProject } from '@/content/blog-project';
 import type { Post } from '@/content/types';
 
 /** The code, name and colour a post is labelled with. */
 export const postLine = (id: Post['line']) =>
-  id === portfolio.id ? portfolio : lineById(id);
+  id === blogProject.id ? blogProject : lineById(id);
 
 /** Newest first. */
 export const newestFirst = (all: Post[]): Post[] =>
