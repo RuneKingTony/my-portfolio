@@ -1,17 +1,16 @@
 import type { CSSProperties } from 'react';
-import { lineById } from '@/content/network';
 import type { Post } from '@/content/types';
 import { longDate } from '@/lib/dates';
-import { hoursLabel } from './posts';
+import { hoursLabel, postLine } from './posts';
 import './blog.css';
 
 /** The line's colour, handed to blog.css. */
 export const lineStyle = (post: Post) =>
-  ({ '--line': lineById(post.line).color }) as CSSProperties;
+  ({ '--line': postLine(post.line).color }) as CSSProperties;
 
 /** Date, project line, hours and AI tools of one post. */
 export function PostMeta({ post }: { post: Post }) {
-  const line = lineById(post.line);
+  const line = postLine(post.line);
   return (
     <p className="post-meta figures">
       <span className="badge badge-md">{line.code}</span>

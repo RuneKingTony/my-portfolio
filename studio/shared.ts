@@ -4,7 +4,10 @@
 /** Same as maxTitleLength in src/features/blog/preview-title.ts. */
 export const maxTitleLength = 140;
 
-/** The lines in src/content/network.ts, in map order. */
+/**
+ * The lines in src/content/network.ts, in map order, then the blog-only choice
+ * in src/content/portfolio.ts.
+ */
 export const lineOptions = [
   { title: 'GVR Labs', value: 'gvr' },
   { title: 'Fintech', value: 'fin' },
@@ -13,6 +16,7 @@ export const lineOptions = [
   { title: 'Pharma-AID', value: 'pha' },
   { title: 'E-commerce', value: 'ecm' },
   { title: 'Algo Script', value: 'mt5' },
+  { title: 'Portfolio', value: 'site' },
 ];
 
 export const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;

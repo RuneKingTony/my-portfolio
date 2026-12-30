@@ -22,6 +22,8 @@
   --l-edu: #86b98e;
   --l-anc: #d2b26a;
   --l-mt5: #a596cf;
+  /* Not a line: Logbook posts about this site. */
+  --l-site: #b3b8c1;
   --l-pha: #cf93ac;
   --l-pha-ink: #0a0b0d;
   --l-ecm: #cf9b70;
@@ -68,6 +70,7 @@
   --l-edu: #4b7f56;
   --l-anc: #a3812f;
   --l-mt5: #6f5fa3;
+  --l-site: #5d626a;
   --l-pha: #a35c79;
   --l-pha-ink: #ffffff;
   --l-ecm: #a3653a;

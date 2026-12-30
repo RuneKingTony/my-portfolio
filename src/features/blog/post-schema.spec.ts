@@ -25,6 +25,11 @@ describe('parsePosts', () => {
     expect([post?.aiTools, post?.aiGotWrong]).toStrictEqual([[], []]);
   });
 
+  it('accepts a post about the portfolio', () => {
+    const [post] = parsePosts(changed({ line: 'site' }));
+    expect(post?.line).toBe('site');
+  });
+
   it('drops blank rows from the lists', () => {
     const rows = ['', '  ', null, 'Claude Code'];
     const [post] = parsePosts(changed({ aiTools: rows, aiGotWrong: rows }));
