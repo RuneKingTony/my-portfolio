@@ -3,6 +3,6 @@ import { dataset, projectId } from './project';
 
 export default defineCliConfig({
   api: { projectId, dataset },
-  // The first `sanity deploy` prints an app ID; add it here as `appId`.
+  // `appId` names the deployed Studio that `sanity deploy` updates.
   deployment: { autoUpdates: true, appId: 'hzoyzkvi05cr73unz8gmc4be' },
 });
