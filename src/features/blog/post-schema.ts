@@ -6,7 +6,15 @@ import { maxTitleLength } from './preview-title';
 export const slugPattern = /^[a-z\d]+(?:-[a-z\d]+)*$/;
 
 const text = z.string().trim().min(1);
-const strings = z.array(text).nullish();
+// The Studio saves a row left blank as "" or null: drop it.
+const row = z
+  .string()
+  .nullable()
+  .transform((entry) => entry?.trim() ?? '');
+const strings = z
+  .array(row)
+  .nullish()
+  .transform((list) => list?.filter((entry) => entry !== ''));
 
 const span = z.object({
   _type: z.literal('span'),
