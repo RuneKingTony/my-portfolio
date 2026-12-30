@@ -8,16 +8,17 @@ How code is written in this repo, and which gate rejects it when it isn't. The r
 
 ## Layout
 
-`src/app/` holds Next.js's own files: `layout.tsx`, `globals.css` and `page.tsx`, which only puts the sections in order. `src/sections/` has one file per page section. `src/features/<feature>/` holds the pieces the sections are built from, each with its components, its pure logic and its `.css`. `src/content/` is everything the page says (one file per line in `lines/`, shapes in `types.ts`, and `network.ts` to put them together). `src/lib/` is code more than one feature uses.
+`src/app/` holds Next.js's own files: `layout.tsx`, `globals.css`, `page.tsx`, which only puts the sections in order, and the `blog/` and `rss.xml/` routes. `src/sections/` has one file per page section. `src/features/<feature>/` holds the pieces the sections are built from, each with its components, its pure logic and its `.css`. `src/content/` is everything the page says (one file per line in `lines/`, shapes in `types.ts`, and `network.ts` to put them together). `src/lib/` is code more than one feature uses.
 
 | Convention                                                                                                                                                                 | Enforced by                                                                                             |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Files and folders under `src/` and `e2e/` are `kebab-case`; a role goes in a middle extension (`map-geometry.spec.ts`)                                                     | `check-file/filename-naming-convention`, `check-file/folder-naming-convention`                          |
+| Files and folders under `src/` and `e2e/` are `kebab-case`; a role goes in a middle extension (`map-geometry.spec.ts`)                                                     | `check-file/filename-naming-convention`, `check-file/folder-naming-convention` (route folders excepted) |
 | Named exports only; the default exports Next.js looks for (`layout.tsx`, `page.tsx`, config files) are the only exceptions                                                 | `no-restricted-syntax` (`ExportDefaultDeclaration`, off for `src/app/**/{layout,page,not-found}.tsx`)   |
 | No unused files, exports, dependencies or imports                                                                                                                          | `knip`, `unused-imports/no-unused-imports`, `@typescript-eslint/no-unused-vars` (prefix `_` to opt out) |
 | No import cycles, duplicate imports or self-imports                                                                                                                        | `import-x/no-cycle`, `import-x/no-duplicates`, `import-x/no-self-import`                                |
 | Logic a feature can test without a browser lives in a pure `.ts` file beside its component (`map-geometry.ts`, `mailto.ts`, `github-repos.ts`); the component only renders | `review`, unit tests                                                                                    |
 | Content is data: a line of work is edited in `src/content/lines/<id>.ts`, never in a component                                                                             | `review`                                                                                                |
+| Blog posts live in Sanity; `studio/` is a separate package with its own lockfile, and values both sides need are compared by a spec                                        | `studio-options.spec.ts`, `typecheck` in the `studio` CI job                                            |
 
 ## TypeScript
 
@@ -46,7 +47,8 @@ How code is written in this repo, and which gate rejects it when it isn't. The r
 | Each component imports its own co-located `.css`; `src/app/globals.css` keeps only tokens, the two themes and base styles shared by everything                               | `review`                                                           |
 | Colours are CSS custom properties defined in `globals.css`; no hex, `rgb()`, `hsl()` or `oklch()` literal in TS or TSX                                                       | `no-restricted-syntax` (colour literals; specs may spell them out) |
 | Inline `style` only sets CSS custom properties (`--line`, `--i`), never a design value                                                                                       | `review`                                                           |
-| Data from outside (GitHub, live-site checks) is fetched at build time only; `prebuild` clears Next's fetch cache so a build never reuses an earlier build's answers          | `review`                                                           |
+| Data from outside (GitHub, live-site checks, posts) is fetched at build time only; `prebuild` clears Next's fetch cache so a build never reuses an earlier build's answers   | `review`                                                           |
+| Posts are checked against a schema before they reach a component; a bad post fails the build                                                                                 | `post-schema.ts`, unit tests                                       |
 
 ## Formatting
 
@@ -60,7 +62,7 @@ How code is written in this repo, and which gate rejects it when it isn't. The r
 | Convention                                                                                                                               | Enforced by                           |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | Unit specs sit beside the source as `*.spec.ts` and test pure logic; nothing touches the network (inject `fetch`, as `linkChecker` does) | Vitest config (discovery), `review`   |
-| One Playwright smoke test runs against the built `out/`: every section renders, the theme toggles, the console stays clean               | `test:e2e` in CI                      |
+| Playwright smoke tests run against a fixture build in `out/`: every section renders, the theme toggles, the console stays clean          | `test:e2e` in CI                      |
 | Specs avoid focused or disabled tests, `expect` inside conditionals, duplicate titles and malformed matchers                             | `@vitest/eslint-plugin` (recommended) |
 | A refactor keeps the page looking the same: compare full-page screenshots before and after, dark and light, desktop and 375px            | `review`                              |
 

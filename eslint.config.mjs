@@ -68,6 +68,8 @@ export default [
       'playwright-report/**',
       'test-results/**',
       'next-env.d.ts',
+      // A package of its own, typechecked by its own CI job.
+      'studio/**',
     ],
   },
   ...onlyFor(tsFiles, [
@@ -265,6 +267,8 @@ export default [
       'check-file/folder-naming-convention': [
         'error',
         { 'src/**/': 'KEBAB_CASE', 'e2e/**/': 'KEBAB_CASE' },
+        // Route folders whose names are the address Next.js serves.
+        { ignoreWords: ['[slug]', 'og.png', 'rss.xml'] },
       ],
     },
   },

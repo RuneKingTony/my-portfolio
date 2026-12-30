@@ -5,6 +5,11 @@
 /.pnp
 .pnp.js
 
+# Sanity Studio, a package of its own
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/
+
 # testing
 /coverage
 /playwright-report

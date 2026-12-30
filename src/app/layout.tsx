@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, Martian_Mono, Overpass } from 'next/font/google';
+import { site } from '@/content/site';
 import './globals.css';
 
 // Big Shoulders was drawn for Chicago's city signage: the map's display voice.
@@ -23,6 +24,8 @@ const mono = Martian_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
   title: 'Anthony Nkwa · Software engineer',
   description:
     "I'm Anthony Nkwa, a full-stack engineer. I build products in TypeScript, from the database and API to payments, admin tools and the apps customers use.",
