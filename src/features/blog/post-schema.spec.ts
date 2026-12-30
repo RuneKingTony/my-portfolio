@@ -25,7 +25,7 @@ describe('parsePosts', () => {
     expect([post?.aiTools, post?.aiGotWrong]).toStrictEqual([[], []]);
   });
 
-  it('accepts a post about the portfolio', () => {
+  it('accepts a post about the blog', () => {
     const [post] = parsePosts(changed({ line: 'site' }));
     expect(post?.line).toBe('site');
   });

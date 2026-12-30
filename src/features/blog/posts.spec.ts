@@ -30,10 +30,10 @@ describe('posts', () => {
     ]);
   });
 
-  it('labels a post with its project or the portfolio', () => {
+  it('labels a post with its project or the blog', () => {
     expect([postLine('edu').name, postLine('site').name]).toStrictEqual([
       'EduVault',
-      'Portfolio',
+      'Blog',
     ]);
   });
 
