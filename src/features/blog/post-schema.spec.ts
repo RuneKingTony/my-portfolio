@@ -25,6 +25,21 @@ describe('parsePosts', () => {
     expect([post?.aiTools, post?.aiGotWrong]).toStrictEqual([[], []]);
   });
 
+  it('drops blank rows from the lists', () => {
+    const rows = ['', '  ', null, 'Claude Code'];
+    const [post] = parsePosts(changed({ aiTools: rows, aiGotWrong: rows }));
+    expect([post?.aiTools, post?.aiGotWrong]).toStrictEqual([
+      ['Claude Code'],
+      ['Claude Code'],
+    ]);
+  });
+
+  it('treats a list of only blank rows as missing', () => {
+    const rows = ['', ' ', null];
+    const [post] = parsePosts(changed({ aiTools: rows, aiGotWrong: rows }));
+    expect([post?.aiTools, post?.aiGotWrong]).toStrictEqual([[], []]);
+  });
+
   it.each([
     ['title', 'a'.repeat(141)],
     ['date', '2026-02-30'],
